@@ -1,7 +1,9 @@
 {
   "interval_sec": 45,
-  "timeout_sec": 20,
+  "timeout_sec": 15,
+  "fail_threshold": 2,
   "mute": false,
+  "proxy": "",
   "checks": {
     "Gemini": true,
     "反重力": true,
