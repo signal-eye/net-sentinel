@@ -1,9 +1,14 @@
 # 运行时生成的数据（含本机状态，不应提交）
 net_sentinel_config.json
+net_sentinel_config.json.bak
 net_sentinel_log.txt
+net_sentinel_log.txt.*
 
-# 图标运行时生成在临时目录；保险起见也忽略项目内的 ico
+# 保险起见忽略项目内的 ico / 打包产物
 *.ico
+build/
+dist/
+*.spec
 
 # Python 缓存
 __pycache__/
