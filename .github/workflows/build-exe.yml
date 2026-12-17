@@ -1,0 +1,54 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build single-file NetSentinel.exe
+        run: |
+          pip install pyinstaller
+          pyinstaller --noconsole --onefile --clean --name NetSentinel net_sentinel.py
+
+      - name: Package release zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_pkg
+          Copy-Item dist\NetSentinel.exe release_pkg\
+          Copy-Item config.example.json release_pkg\
+          Copy-Item README.md release_pkg\
+          Copy-Item 新手使用指南.md release_pkg\
+          Copy-Item LICENSE release_pkg\
+          Compress-Archive -Path release_pkg\* -DestinationPath NetSentinel-Windows-x64.zip -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetSentinel-Windows-x64
+          path: |
+            dist/NetSentinel.exe
+            NetSentinel-Windows-x64.zip
+
+      - name: Publish GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/NetSentinel.exe
+            NetSentinel-Windows-x64.zip
+          generate_release_notes: true
