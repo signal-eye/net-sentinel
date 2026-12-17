@@ -1,0 +1,22 @@
+# 运行时生成的数据（含本机状态，不应提交）
+net_sentinel_config.json
+net_sentinel_log.txt
+
+# 图标运行时生成在临时目录；保险起见也忽略项目内的 ico
+*.ico
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
