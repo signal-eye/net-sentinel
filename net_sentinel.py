@@ -422,7 +422,9 @@ def detect(cfg):
             details["反重力"] = (False, ag_err or "不可达")
         elif explicit_geo_blocked:
             details["反重力"] = (False, "地区不支持")
-        elif ag_st == 200 or (ag_st == 404 and (is_custom_ag or "google" in ag_body.lower())):
+        elif ag_st == 200 or ag_st == 404:
+            # 404 = 已连到 Google 网关但根路径无内容（正常）。真正的故障由下面的
+            # 403（拒绝访问）/5xx（网关异常）和上面的地区封锁拦截，无需再靠 body 判定。
             details["反重力"] = (True, "HTTP %d (%dms)" % (ag_st, ag_ms))
         elif ag_st == 403:
             details["反重力"] = (False, "HTTP 403 (拒绝访问)")
